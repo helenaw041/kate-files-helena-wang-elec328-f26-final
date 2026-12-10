@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: sunrise_mat
+  m_Shader: {fileID: 4800000, guid: 4c429f435ac5f414f8fbe25a16ad4b5c, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _SnapTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Aspect: 1
+    - _Black: 0
+    - _Fade: 0
+    - _GroundLevel: 0.1
+    - _MountainHeight: 0.4
+    - _MountainScale: 3
+    - _MountainSeed: 8
+    - _Pan: 0
+    - _PanDistance: 0.75
+    - _RimWidth: 0.012
+    - _SnapBlend: 0.06
+    - _SnapDim: 0.3
+    - _SunRiseHeight: 0.35
+    - _SunSize: 0.07
+    - _SunX: 0.55
+    - _Sunrise: 0
+    - _UseSnap: 0
+    m_Colors:
+    - _DawnHigh: {r: 0.11999995, g: 0.04, b: 0.21999997, a: 1}
+    - _DawnLow: {r: 0.54999995, g: 0.11999995, b: 0.079999976, a: 1}
+    - _DayHigh: {r: 0.2392157, g: 0.2392157, b: 0.2392157, a: 1}
+    - _DayLow: {r: 1, g: 0.85, b: 0.6, a: 1}
+    - _FarMountain: {r: 0.2799999, g: 0.17999992, b: 0.3499999, a: 0}
+    - _GoldHigh: {r: 0.54999995, g: 0.29999998, b: 0.54999995, a: 1}
+    - _GoldLow: {r: 1, g: 0.54999995, b: 0.17999998, a: 1}
+    - _GroundColor: {r: 0.7019608, g: 0.95699996, b: 0.97999996, a: 1}
+    - _NearMountain: {r: 0.059999943, g: 0.04, b: 0.079999946, a: 0}
+    - _NightColor: {r: 0, g: 0, b: 0, a: 1}
+    - _RimColor: {r: 0.06301003, g: 0.027320892, b: 0.09989874, a: 0}
+    - _SnapRect: {r: 0, g: 0, b: 1, a: 1}
+    - _SunColor: {r: 3, g: 1.8, b: 0.8, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

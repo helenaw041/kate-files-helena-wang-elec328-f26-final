@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 93de18d25946e5d4e9c778f050839293
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - userCamera: {fileID: 8205497057182814204, guid: e310f63ca471f9c40af4c404b9fd2fb4, type: 3}
+  - sourceTexture: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

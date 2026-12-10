@@ -5,6 +5,8 @@ using UnityEngine;
 public class SquirrelMovementController : MonoBehaviour
 {
     [Header("Waypoints (drag from Hierarchy)")]
+    [Tooltip("Optional earlier starting waypoint. If unassigned, the original sequence is unchanged.")]
+    public Transform initialWaypoint;
     public Transform startPoint;
     public Transform acornPlacement;
     public Transform crackOpening;
@@ -25,6 +27,10 @@ public class SquirrelMovementController : MonoBehaviour
     public Transform acornGrip;
 
     [Header("Durations (seconds) - short prototype defaults")]
+    [Tooltip("Seconds to stay at the Initial Waypoint (or Start Point if unassigned) before moving each loop.")]
+    [Min(0f)] public float initialHoldDuration = 0f;
+    [Tooltip("Travel time from Initial Waypoint to Start Point. Ignored if Initial Waypoint is unassigned.")]
+    [Min(0.01f)] public float initialMoveDuration = 1f;
     [Min(0.01f)] public float approachDuration = 1f;
     [Min(0.01f)] public float placeDuration = 1f;
     [Min(0.01f)] public float walkDuration = 3f;
@@ -56,7 +62,9 @@ public class SquirrelMovementController : MonoBehaviour
     [SerializeField] private string currentPhase;
     public float Elapsed => elapsed;
     public string CurrentPhase => currentPhase;
-    public float AcornPlacedTime => D(approachDuration) + D(placeDuration);
+    public float InitialMoveStartTime => Mathf.Max(0f, initialHoldDuration);
+    public float ApproachStartTime => InitialMoveStartTime + (initialWaypoint ? D(initialMoveDuration) : 0f);
+    public float AcornPlacedTime => ApproachStartTime + D(approachDuration) + D(placeDuration);
     public float FallStartTime => AcornPlacedTime + D(walkDuration) + D(enterCrackDuration);
     public float LandingTime => FallStartTime + D(fallDuration);
     public float SwimEndTime => LandingTime + D(swimDuration);
@@ -158,12 +166,24 @@ public class SquirrelMovementController : MonoBehaviour
         float t = elapsed;
         Vector3 p;
         Quaternion rotation = initialRotation;
-        float approachEnd = D(approachDuration);
+        float approachEnd = ApproachStartTime + D(approachDuration);
         float walkEnd = AcornPlacedTime + D(walkDuration);
-        if (t < approachEnd)
+        if (t < InitialMoveStartTime)
+        {
+            currentPhase = "Initial hold";
+            p = initialWaypoint ? initialWaypoint.position : startPoint.position;
+        }
+        else if (initialWaypoint && t < ApproachStartTime)
+        {
+            currentPhase = "Move to start point";
+            p = Vector3.Lerp(initialWaypoint.position, startPoint.position,
+                Smooth((t - InitialMoveStartTime) / D(initialMoveDuration)));
+        }
+        else if (t < approachEnd)
         {
             currentPhase = "Approach acorn";
-            p = SamplePath(startPoint, approachPoints, acornPlacement, Smooth(t / approachEnd));
+            p = SamplePath(startPoint, approachPoints, acornPlacement,
+                Smooth((t - ApproachStartTime) / D(approachDuration)));
         }
         else if (t < AcornPlacedTime)
         {
